@@ -1,4 +1,4 @@
-First you need to create a mesh from the 3D points. Change the directory the project's directory and run the following command:
+First, you need to create a mesh from the 3D points. Change the directory the project's directory and run the following command:
 
 `python -m preproc.create_mesh -d file-name -r root-fol`
 
@@ -6,7 +6,7 @@ Where file-name is the name of the data file, without the suffix. The first 3 co
 You can use the following flags:
 
 * -d: Data file name, without the suffix ('data' for example) points_num x 4, where the first 3 columns are the
-     x,y,z coordinates, and the fourth is the values. The supported data types are mat (matlab), npy (python)
+     x,y,z coordinates, and the fourth is the values. The supported data types are mat (Matlab), npy (python)
      and csv.
 * -r: Root folder, where the data file is located
 * -f: Which function to run:
@@ -21,7 +21,7 @@ It's recommended to check first the perimeters histogram of your data. To do so,
 
 `python -m preproc.create_mesh -d file-name -r root-fol -f plot_perim_hist`
 
-The function will calculate the perimeters of all the faces, and plot the histogram. You don't want to include all the faces, just those that include close enough vertices. Here is an example for such a histogram:
+The function will calculate the perimeters of all the faces, and plot the histogram. You don't want to include all the faces, just those that include close enough vertices. Here is an example of such a histogram:
 
 ![perimeters histogram](https://cloud.githubusercontent.com/assets/1643819/23191745/6171af70-f86d-11e6-83c5-951a1fded371.png)
 
@@ -32,4 +32,4 @@ In this histogram, the reasonable cutoff will be ~30, which is exactly the mean 
 Now, you are ready to create the mesh file (using the same call without the --perim_threshld flag). That will create the following files:
 * file-name.ply - The Blender mesh file
 * file-name_values.npy - The original values saved as a Nx1 numpy matrix
-* file-name_faces_verts.npy - A numpy matrix that is used in Blender to color the mesh.
+* file-name_faces_verts.npy - A numpy matrix that will be used in Blender to color the mesh.
