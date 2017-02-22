@@ -29,5 +29,7 @@ In this histogram, the reasonable cutoff will be ~30, which is exactly the mean 
 
 `python -m preproc.create_mesh -d file-name -r root-fol -f plot_perim_hist --perim_threshld 40`
 
-Now, you are ready to create the mesh file.
-
+Now, you are ready to create the mesh file (using the same call without the --perim_threshld flag). That will create the following files:
+* file-name.ply - The Blender mesh file
+* file-name_values.npy - The original values saved as a Nx1 numpy matrix
+* file-name_faces_verts.npy - A numpy matrix that is used in Blender to color the mesh.
