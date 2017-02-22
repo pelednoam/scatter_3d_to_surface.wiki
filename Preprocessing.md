@@ -1,4 +1,5 @@
-First, you need to create a mesh from the 3D points. Change the directory the project's directory and run the following command:
+First, you need to create a mesh from the 3D points. 
+Change the directory the project's directory and run the following command:
 
 `python -m preproc.create_mesh -d file-name -r root-fol`
 
@@ -17,7 +18,9 @@ You can use the following flags:
 * --plot_perim_hist: Whether to plot the perimeters histogram or not (default is True)
 * --perim_threshld: Set the perimeters threshold and not taking it from the histogram (default is 0, so it's taken from the faces perimeters histogram (mean + std)
 
-It's recommended to check first the perimeters histogram of your data. To do so, run the following command:
+The code is using the [Delaunay](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.spatial.Delaunay.html) algorithm to find all the simplices.
+The assumption is that only the simplices with a minimal perimeter will participate in a joined face.
+Therefore one needs to set a cutoff. For doing so, it's recommended to check first the perimeters histogram of your data. To do so, run the following command:
 
 `python -m preproc.create_mesh -d file-name -r root-fol -f plot_perim_hist`
 
