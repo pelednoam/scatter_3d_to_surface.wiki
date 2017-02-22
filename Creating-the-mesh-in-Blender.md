@@ -12,6 +12,6 @@ After the surface will appear, you can use these navigation buttons (when hoveri
 * Rotate: Press on the middle mouse button and move the mouse
 * Move: Press on shift + middle mouse button and move the mouse
 
-*** Colors map
+### Colors map
 You can change the color map using the Colorbar panel. Choose one of the colors maps and click on the update button.
 You can also change the title, max, min, and precision. If you wish, you can select the "Update location" check box to change the color bar location.
