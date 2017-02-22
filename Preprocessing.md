@@ -15,5 +15,19 @@ You can use the following flags:
          (mean + std) or from the cmd arguments
     * all (default): Run all of the above
 * --plot_perim_hist: Whether to plot the perimeters histogram or not (default is True)
-* --perim_threshld: Set the perim threshold and not taking it from the hist (default is 0, so it's taken from the
-                  faces perimeters histogram (mean + std)
+* --perim_threshld: Set the perimeters threshold and not taking it from the histogram (default is 0, so it's taken from the faces perimeters histogram (mean + std)
+
+It's recommended to check first the perimeters histogram of your data. To do so, run the following command:
+
+`python -m preproc.create_mesh -d file-name -r root-fol -f plot_perim_hist`
+
+The function will calculate the perimeters of all the faces, and plot the histogram. You don't want to include all the faces, just those that include close enough vertices. Here is an example for such a histogram:
+
+![perimeters histogram](https://cloud.githubusercontent.com/assets/1643819/23191745/6171af70-f86d-11e6-83c5-951a1fded371.png)
+
+In this histogram, the reasonable cutoff will be ~30, which is exactly the mean + std. In such a case, you won't need to set the cutoff manually. In a case you want to choose a different value, 40 for example, you'll need to use the --perim_threshld flag:
+
+`python -m preproc.create_mesh -d file-name -r root-fol -f plot_perim_hist --perim_threshld 40`
+
+Now, you are ready to create the mesh file.
+
