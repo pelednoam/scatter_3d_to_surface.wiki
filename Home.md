@@ -1,5 +1,3 @@
-# 3D Scatter to Surface
-
 Transforms 3D coordinates (3D scatter plot) with values into a colored surface.
 
 Visit the wiki pages for:
